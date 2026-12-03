@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common import strip_transcript_version
+from common import norm_consequence, strip_transcript_version
 
 ROOT = Path(__file__).resolve().parent.parent
 TRUTH = ROOT / "data" / "truth" / "truth.parquet"
@@ -48,8 +48,11 @@ def compare(tool_name: str, tool_parquet: Path, truth_path: Path = TRUTH,
     # Treat an empty picked transcript as "not annotated" even if a row exists.
     m.loc[norm(m["transcript_id_tool"]) == "", "annotated"] = False
 
-    for col in ("hugo_symbol", "hgvsp", "hgvsp_short", "variant_classification", "consequence"):
+    for col in ("hugo_symbol", "hgvsp", "hgvsp_short", "variant_classification"):
         m[f"match_{col}"] = norm(m[f"{col}_truth"]) == norm(m[f"{col}_tool"])
+    m["match_consequence"] = norm_consequence(m["consequence_truth"]) == norm_consequence(
+        m["consequence_tool"]
+    )
     # HGVSc: prefix-insensitive, and only scored where the truth has a value.
     m["match_hgvsc"] = norm_hgvsc(m["hgvsc_truth"]) == norm_hgvsc(m["hgvsc_tool"])
     m.loc[norm(m["hgvsc_truth"]) == "", "match_hgvsc"] = False

@@ -106,6 +106,17 @@ _AA3TO1 = {
 }
 
 
+def norm_consequence(s):
+    """Normalise the SO-term separator before comparing consequence strings.
+
+    Ensembl VEP and its reimplementations join terms with `&`
+    (`missense_variant&splice_region_variant`); Genome Nexus and the MAF truth
+    sets join the same list with `,`. The lists are identical, so comparing the
+    raw strings scores a separator difference as a disagreement.
+    """
+    return s.fillna("").astype(str).str.strip().str.replace("&", ",", regex=False)
+
+
 def strip_protein_prefix(hgvsp: str) -> str:
     """ENSP00000288602.6:p.Val600Glu -> p.Val600Glu (drop transcript/protein id)."""
     if not hgvsp:

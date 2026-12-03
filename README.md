@@ -37,9 +37,15 @@ Earlier published figures for them are in the git history.
 
 Two rows need reading with care:
 
-- **fastVEP is 0.2.0**, from the `maf-variant-classification` branch of a fork,
-  chosen because it emits MAF `Variant_Classification`. Upstream fastVEP is well
-  ahead of that version, so this row is not a fair reading of current fastVEP.
+- **fastVEP is upstream 0.6.2** on the leaderboard, but the **Speed & memory
+  table is still 0.2.0** -- the machine was too busy to re-time it honestly, so
+  that row is labelled with the version it was measured at and will be re-run.
+  0.6.2 needs no fork: it emits SO terms and `benchmark/so_to_maf.py` maps them
+  to `Variant_Classification`, the same mapping already applied to vep-rs. It
+  also needs one change to its *input*: fastVEP reads a gene symbol from the
+  GFF3's `Name=` or `gene=`, and GENCODE writes `gene_name=`, so the benchmark
+  copies `gene_name` into `Name=` before the run. Without that the symbol is
+  empty on every row, as it silently was for 0.2.0.
 - **vep-rs + MSK isoform overrides** is not a released tool. It is vep-rs's own
   per-transcript output re-picked by `benchmark/annotators/vep_rs_msk.py` against
   the MSK override list -- a demonstration that the selection policy, not the
@@ -144,6 +150,16 @@ Method, and its limits:
   configuration, which also attaches SIFT/PolyPhen/ClinVar/AlphaMissense/gnomAD/
   dbSNP/hotspots. Core annotations are identical between them, so the gap is the
   cost of the extras.
+
+### The SO-term separator
+
+Ensembl VEP and its reimplementations join a row's SO terms with `&`
+(`missense_variant&splice_region_variant`); Genome Nexus and the MAF truth sets
+join the same list with `,`. `benchmark/common.py`'s `norm_consequence`
+normalizes the separator before the consequence metric is scored. Comparing the
+raw strings scores a punctuation difference as a disagreement, which cost
+vep-rs 3.5 points of consequence concordance on this panel (95.68% -> 99.20%)
+and affected no tool that already wrote commas.
 
 ### Transcript subversions
 

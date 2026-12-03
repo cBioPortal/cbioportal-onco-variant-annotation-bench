@@ -65,7 +65,7 @@ veprs=("$D/bin/vep" --json_cache "$D/vep_rs_cache/$VCACHE"
        --vcf --symbol --hgvs --numbers --canonical --flag_pick_allele
        --fork 2 --force_overwrite -o "$D/perf/out/veprs.vcf" -i)
 veprs_pick=("${veprs[@]:0:${#veprs[@]}-1}" --pick -i)
-fastvep_all=("$D/src/fastVEP/target/release/fastvep" annotate -o "$D/perf/out/fastvep.json"
+fastvep_all=("$D/bin/fastvep" annotate -o "$D/perf/out/fastvep.json"
          --gff3 "$D/refs/$GFF" --fasta "$D/refs/$ASM.fa" --output-format json
          --symbol --hgvs --canonical --no-progress -i)
 fastvep=("${fastvep_all[@]:0:${#fastvep_all[@]}-1}" --pick -i)

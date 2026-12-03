@@ -48,7 +48,7 @@ TRACKS = {
             {"id": "vep_rs", "label": "vep-rs (Rust, GENCODE v19 cache)", "light": "#b8860b", "dark": "#d4a017",
              "ver": {"software": "vep-rs 1.0.0 @0a131a30", "transcripts": "GENCODE v19 (GRCh37), cache built by vep-cache-builder"}},
             {"id": "fastvep", "label": "fastVEP (Rust, GENCODE v19 cache)", "light": "#1baf7a", "dark": "#199e70",
-             "ver": {"software": "fastVEP 0.2.0 @2beeedb (inodb fork, maf-variant-classification, --pick)", "transcripts": "GENCODE v19 (GRCh37) GFF3"}},
+             "ver": {"software": "fastVEP 0.6.2 @cc74130 (upstream, --pick; MAF class via benchmark/so_to_maf.py)", "transcripts": "GENCODE v19 (GRCh37) GFF3, gene_name copied to Name= so fastVEP reads the symbol"}},
             {"id": "vep_rs_msk", "label": "vep-rs + MSK isoform overrides (selection demo)", "light": "#8a6d00", "dark": "#e0bb3a",
              "ver": {"software": "vep-rs 1.0.0 @0a131a30, re-picked by benchmark/annotators/vep_rs_msk.py", "transcripts": "GENCODE v19 (GRCh37); pick from isoform_overrides_at_mskcc_grch37"}},
             {"id": "opencravat", "label": "OpenCRAVAT (hg19→hg38 liftover)", "light": "#e34948", "dark": "#e66767",
