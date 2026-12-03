@@ -60,7 +60,7 @@ run() { # $1 tool  $2 phase  $3 n_variants  $4 rep  ...command
   echo "  $tool/$phase($nv) rep$rep  wall ${2}s  cpu $(awk -v u="$3" -v s="$4" 'BEGIN{printf "%.2f", u+s}')s  rss $(( $5 / 1024 ))MB"
 }
 
-veprs=("$D/../vep-rs/target/release/vep" --json_cache "$D/vep_rs_cache/$VCACHE"
+veprs=("$D/bin/vep" --json_cache "$D/vep_rs_cache/$VCACHE"
        --assembly "$ASM" --offline --fasta "$D/refs/$ASM.fa"
        --vcf --symbol --hgvs --numbers --canonical --flag_pick_allele
        --fork 2 --force_overwrite -o "$D/perf/out/veprs.vcf" -i)
